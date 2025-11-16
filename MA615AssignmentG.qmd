@@ -1,0 +1,40 @@
+---
+title: "MA615-AssignmentG"
+format: pdf
+editor: visual
+---
+
+```{r}
+library(readr)
+library(dplyr)
+```
+
+```{r}
+prizes <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-10-28/prizes.csv"
+)
+```
+```{r}
+length(unique(prizes$degree_institution))
+length(unique(prizes$prize_alias))
+length(unique(prizes$prize_name))
+length(unique(prizes$prize_id))
+prizes |> count(uk_residence, person_role, ethnicity_macro)
+length(unique(prizes$ethnicity_macro))
+colnames(prizes)
+```
+
+```{r}
+prizes_clean <- prizes |>
+  filter(
+    !is.na(prize_genre),
+    !is.na(degree_institution)
+  )
+colnames(prizes)
+colnames(prizes_clean)
+```
+
+```{r}
+write_csv(prizes_clean, "prizes_clean.csv")
+```
+
